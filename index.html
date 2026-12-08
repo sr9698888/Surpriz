@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kara Gözlüm İçin — 7 Yıl</title>
+  <style>
+    :root {
+      --bg1: #0b0710;
+      --card: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.16);
+      --accent: #ff5d8f;
+      --accent2: #ffc2d1;
+      --text: #fff7fa;
+      --muted: #e2c8d3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #281123 0%, var(--bg1) 70%);
+      color: var(--text);
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 194, 209, 0.55);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.9; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .screen {
+      display: none;
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 93, 143, 0.18);
+      border: 1px solid rgba(255, 93, 143, 0.4);
+      color: var(--accent2);
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    p.sub {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .ribbon-box {
+      margin: 22px auto;
+      width: 165px;
+      height: 165px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ff4d84, #9e1b48);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(255, 77, 132, 0.35);
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+
+    .ribbon-box:active {
+      transform: scale(0.95);
+    }
+
+    .ribbon-box::before {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 100%;
+      background: rgba(255, 240, 246, 0.35);
+    }
+
+    .ribbon-box::after {
+      content: "";
+      position: absolute;
+      height: 24px;
+      width: 100%;
+      background: rgba(255, 240, 246, 0.35);
+    }
+
+    .ribbon-label {
+      position: relative;
+      z-index: 2;
+      background: rgba(18, 8, 15, 0.78);
+      padding: 8px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .gifts {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .gift-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 16px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .gift-btn:hover {
+      background: rgba(255, 93, 143, 0.18);
+      border-color: var(--accent);
+    }
+
+    .back-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .globe {
+      width: 170px;
+      height: 170px;
+      margin: 10px auto 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.45), rgba(255, 143, 177, 0.18) 55%, rgba(255, 77, 132, 0.28));
+      border: 2px solid rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      box-shadow: 0 0 35px rgba(255, 93, 143, 0.28);
+    }
+
+    .love-quote {
+      min-height: 56px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 14px;
+      color: var(--accent2);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-btn {
+      background: linear-gradient(135deg, #ff5d8f, #d6336c);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      max-height: 62vh;
+      overflow-y: auto;
+      padding-right: 4px;
+      text-align: left;
+    }
+
+    .photo-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      margin-bottom: 10px;
+    }
+
+    .photo-caption {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .letter {
+      text-align: left;
+      background: rgba(255, 250, 252, 0.07);
+      border: 1px solid rgba(255, 194, 209, 0.28);
+      border-radius: 20px;
+      padding: 18px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text);
+      white-space: pre-line;
+      max-height: 62vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" id="sparkles"></div>
+
+  <div class="app">
+    <!-- 1. KURDELE AÇILIŞ EKRANI -->
+    <section class="screen active" id="screen-intro">
+      <div class="badge">7 YILLIK SEVGİMİZ • ÖZEL SÜRPRİZ</div>
+      <h1>Kara gözlüm, sana küçük bir sürprizim var</h1>
+      <p class="sub">Kurdeleye dokun ve kalbimdeki hediyeleri aç.</p>
+      <div class="ribbon-box" onclick="openMenu()">
+        <div class="ribbon-label">🎀 Kurdeleyi Aç</div>
+      </div>
+    </section>
+
+    <!-- 2. HEDİYE SEÇİM MENÜSÜ -->
+    <section class="screen" id="screen-menu">
+      <div class="badge">BİR HEDİYE SEÇ</div>
+      <h1>Aşkım, hangisini açmak istersin?</h1>
+      <p class="sub">Her birinin içinde seni ne kadar sevdiğime dair bir parça var.</p>
+      <div class="gifts">
+        <button class="gift-btn" onclick="openScreen('screen-globe')">
+          <span>❄️ Sakin Müzik & Sevgi Notları</span>
+          <span>➔</span>
+        </button>
+        <button class="gift-btn" onclick="openScreen('screen-photos')">
+          <span>📸 8 Fotoğraflık Anı Defterimiz</span>
+          <span>➔</span>
+        </button>
+        <button class="gift-btn" onclick="openScreen('screen-letter')">
+          <span>💌 Sana Aşk Mektubum</span>
+          <span>➔</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. KAR KÜRESİ & SAKİN MODERN MÜZİK -->
+    <section class="screen" id="screen-globe">
+      <button class="back-btn" onclick="openScreen('screen-menu')">← Hediyelere Dön</button>
+      <h1>Öküzim, seninle her an huzur</h1>
+      <div class="globe">🤍</div>
+      <div class="love-quote" id="quoteBox">Seni her şeyden çok seviyorum aşkım.</div>
+      <button class="music-btn" id="musicBtn" onclick="toggleCalmMusic()">🎵 Sakin Aşk Müziğini Başlat</button>
+      <p class="sub" style="margin-top:10px; font-size:12px;">
+        İstersen kendi sevdiğiniz şarkı dosyasını (<code>muzik.mp3</code>) aynı klasöre koyup çalabilirsin.
+      </p>
+      <audio id="customAudio" src="muzik.mp3" loop></audio>
+    </section>
+
+    <!-- 4. 8 FOTOĞRAFLIK ANI DEFTERİ -->
+    <section class="screen" id="screen-photos">
+      <button class="back-btn" onclick="openScreen('screen-menu')">← Hediyelere Dön</button>
+      <h1>7 Yılın 8 Karesi</h1>
+      <div class="gallery" id="galleryContainer"></div>
+    </section>
+
+    <!-- 5. AŞK MEKTUBU -->
+    <section class="screen" id="screen-letter">
+      <button class="back-btn" onclick="openScreen('screen-menu')">← Hediyelere Dön</button>
+      <h1>Kara Gözlüme</h1>
+      <div class="letter" id="letterBox"></div>
+    </section>
+  </div>
+
+  <script>
+    const KISA_SEVGİ_NOTLARI = [
+      "Seni her şeyden çok seviyorum aşkım.",
+      "7 yıldır kalbimin en güzel yerinde sen varsın öküzim.",
+      "Kara gözlüm, gülüşün dünyamdaki en huzurlu yer.",
+      "İyi ki hayatımdasın, iyi ki benimlesin aşkım."
+    ];
+
+    const SEKIZ_FOTO_VE_NOTLARI = [
+      {
+        img: "52826.jpg",
+        not: "Sadece yan yana değil, omuz omuza ve iç içe geçen 7 yıl... Seni her şeyden çok seviyorum öküzim."
+      },
+      {
+        img: "52469.jpg",
+        not: "Gece ışıkları soluk kalsa da gülüşün içimi hep aydınlatıyor aşkım."
+      },
+      {
+        img: "51930.png",
+        not: "Çizimlerde bile bu kadar gerçek, bu kadar biz... Kara gözlüm, iyi ki varsın."
+      },
+      {
+        img: "51964.jpg",
+        not: "Başımı yasladığım en güvenli yer, gözlerinde bulduğum en derin huzur."
+      },
+      {
+        img: "51907.jpg",
+        not: "Yollar ne kadar uzarsa uzasın, elini tuttuğum an her yer evim oluyor aşkım."
+      },
+      {
+        img: "51913.jpg",
+        not: "Aynı yolda, aynı rüzgârda, 7 yıldır eksilmeyen o ilk heyecan."
+      },
+      {
+        img: "51965.jpg",
+        not: "Şehrin ışıkları altında bile gözüm sadece sende; kara gözlüm, kalbim senin."
+      },
+      {
+        img: "51880.jpg",
+        not: "Birlikte paylaştığımız her sofrada, her bakışta 'iyisiyle kötüsüyle sen' diyorum öküzim."
+      }
+    ];
+
+    const ASK_MEKTUBU = `Öküzim, aşkım, kara gözlüm...
+
+Tam 7 yıldır hayatımdasın ve sana olan sevgim ilk günden beri eksilmedi, aksine her geçen gün büyüyerek her şeyin önüne geçti. Seni her şeyden çok seviyorum.
+
+Bazen kelimeler yetmiyor ama bilmeni istiyorum ki varlığın bana güven, huzur ve mutluluk veriyor. Kara gözlerine baktığımda yılların nasıl geçtiğini anlamıyorum; iyi ki yollarımız kesişmiş, iyi ki benimlesin.
+
+Sana bu küçük sürprizi seni ne kadar sevdiğimi bir kez daha hissettirmek için hazırladım. Nice güzel yıllarımız olsun aşkım. Seni çok seviyorum.`;
+
+    function openScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function openMenu() {
+      openScreen("screen-menu");
+      startCalmMusicIfNotPlaying();
+    }
+
+    const galleryEl = document.getElementById("galleryContainer");
+    SEKIZ_FOTO_VE_NOTLARI.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "photo-card";
+      card.innerHTML = `
+        <img src="${item.img}" alt="Anı ${idx + 1}" onerror="this.style.display='none'" />
+        <div class="photo-caption">${item.not}</div>
+      `;
+      galleryEl.appendChild(card);
+    });
+
+    document.getElementById("letterBox").textContent = ASK_MEKTUBU;
+
+    let quoteIndex = 0;
+    const quoteBox = document.getElementById("quoteBox");
+    setInterval(() => {
+      quoteIndex = (quoteIndex + 1) % KISA_SEVGİ_NOTLARI.length;
+      quoteBox.textContent = KISA_SEVGİ_NOTLARI[quoteIndex];
+    }, 3400);
+
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlaying = false;
+    const customAudio = document.getElementById("customAudio");
+    const musicBtn = document.getElementById("musicBtn");
+
+    function playSoftChord(freqs, duration = 3.2) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      freqs.forEach(f => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(f, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.7);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      });
+    }
+
+    function startCalmMusicIfNotPlaying() {
+      if (isPlaying) return;
+      customAudio.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "⏸ Müziği Duraklat";
+      }).catch(() => {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 349.23],
+          [196.00, 246.94, 293.66, 392.00]
+        ];
+        let step = 0;
+        playSoftChord(chords[0]);
+        musicInterval = setInterval(() => {
+          step = (step + 1) % chords.length;
+          playSoftChord(chords[step]);
+        }, 3200);
+        isPlaying = true;
+        musicBtn.textContent = "⏸ Sakin Müziği Duraklat";
+      });
+    }
+
+    function toggleCalmMusic() {
+      if (!isPlaying) {
+        startCalmMusicIfNotPlaying();
+      } else {
+        customAudio.pause();
+        if (musicInterval) {
+          clearInterval(musicInterval);
+          musicInterval = null;
+        }
+        isPlaying = false;
+        musicBtn.textContent = "🎵 Sakin Aşk Müziğini Başlat";
+      }
+    }
+
+    const sparklesEl = document.getElementById("sparkles");
+    for (let i = 0; i < 24; i++) {
+      const dot = document.createElement("div");
+      dot.className = "dot";
+      const size = Math.random() * 5 + 3;
+      dot.style.width = `${size}px`;
+      dot.style.height = `${size}px`;
+      dot.style.left = `${Math.random() * 100}%`;
+      dot.style.animationDuration = `${Math.random() * 6 + 6}s`;
+      dot.style.animationDelay = `${Math.random() * 5}s`;
+      sparklesEl.appendChild(dot);
+    }
+  </script>
+</body>
+</html>
